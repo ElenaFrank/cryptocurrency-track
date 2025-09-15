@@ -5,6 +5,9 @@ import { useCrypto } from "../conext/crypto-context"
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
+// формирует массив из трех рандомных целых чисел от 0 до 255 (для цветовой диаграммы)
+const getRandomRGB = () => Array.from({ length: 3 }, () => Math.floor(Math.random() * 256));
+
 export default function PortfolioChart() {
     const { assets } = useCrypto()
 
@@ -14,14 +17,10 @@ export default function PortfolioChart() {
             {
             label: '$',
             data: assets.map(c => c.totalAmount),
-            backgroundColor: [
-                'rgba(255, 99, 132, 1)',
-                'rgba(54, 162, 235, 1)',
-                'rgba(255, 206, 86, 1)',
-                'rgba(75, 192, 192, 1)',
-                'rgba(153, 102, 255, 1)',
-                'rgba(255, 159, 64, 1)',
-            ],
+
+            //будет сформирован массив из rgba цветов (пример rgba(255, 159, 64, 1)) в количестве asset.lengh()
+            backgroundColor: assets.map(ass => `rgba(${getRandomRGB().join(', ')}, 1)`)
+
             },
         ],
     }
